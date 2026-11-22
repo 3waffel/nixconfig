@@ -48,6 +48,8 @@
           "james-yu.latex-workshop"
           "myriad-dreamin.tinymist"
           "dnut.rewrap-revived"
+          "reditorsupport.r"
+          "reditorsupport.r-syntax"
           # Misc
           "leanprover.lean4"
           "redhat.vscode-yaml"

@@ -60,10 +60,25 @@
             ];
           };
         };
-        keys.normal.space.u = {
-          f = ":format"; # format using LSP formatter
-          w = ":set whitespace.render all";
-          W = ":set whitespace.render none";
+        keys.normal = {
+          space.u = {
+            f = ":format"; # format using LSP formatter
+            F = "file_picker_in_current_buffer_directory";
+            w = ":set whitespace.render all";
+            W = ":set whitespace.render none";
+          };
+          A-q = ":reflow";
+          A-up = [
+            "extend_to_line_bounds"
+            "delete_selection"
+            "move_line_up"
+            "paste_before"
+          ];
+          A-down = [
+            "extend_to_line_bounds"
+            "delete_selection"
+            "paste_after"
+          ];
         };
       };
     };

@@ -6,6 +6,7 @@
       helix
       nh
       nix-index
+      ssh
       starship
       yazi
     ];

@@ -8,6 +8,7 @@
       binutils
       biome
       bison
+      bubblewrap
       cmake
       elan
       flutter

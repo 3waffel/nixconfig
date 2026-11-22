@@ -3,28 +3,24 @@
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      matchBlocks = with builtins; let
-        user = "wafu";
-        identityFile = ["~/.ssh/${user}.id_ed25519"];
-      in
-        (listToAttrs (map (hostname: {
-          name = hostname;
-          value = {
-            inherit user;
-            inherit identityFile;
-            hostname = hostname;
-          };
-        }) ["raspi"]))
-        // {
-          "sourcehut" = {
-            identityFile = ["~/.ssh/srht.id_ed25519"];
-            hostname = "*sr.ht";
-            extraOptions = {
-              PreferredAuthentications = "publickey";
-            };
-          };
+      settings = {
+        "*" = {
+          ForwardAgent = false;
+          AddKeysToAgent = "yes";
+          Compression = true;
+          ServerAliveInterval = 0;
+          ServerAliveCountMax = 3;
+          HashKnownHosts = false;
+          UserKnownHostsFile = "~/.ssh/known_hosts";
+          ControlMaster = "auto";
+          ControlPath = "~/.ssh/cm/%r@%h:%p";
+          ControlPersist = "1h";
         };
+      };
     };
+
+    # Control socket directory for ControlMaster.
+    home.file.".ssh/cm/.keep".text = "";
   };
 
   flake.modules.nixos.ssh = {config, ...}: {
