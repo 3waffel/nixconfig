@@ -159,6 +159,10 @@
       };
     };
 
+    environment.systemPackages = with pkgs; [
+      file-roller # archive manager
+    ];
+
     services = {
       gvfs.enable = true; # filesystem
       tumbler.enable = true; # thumbnail

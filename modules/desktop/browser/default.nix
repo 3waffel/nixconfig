@@ -33,20 +33,31 @@
           zotero-connector
         ];
         settings = {
-          "webgl.disabled" = false;
           "app.update.auto" = false;
-          "general.autoScroll" = true;
+          "webgl.disabled" = false;
+          "librewolf.webgl.prompt" = false;
+          "privacy.clearOnShutdown.history" = false;
+          "privacy.clearOnShutdown.cookies" = false;
+
           "middlemouse.paste" = false;
-          "layout.spellcheckDefault" = 0;
-          "extensions.autoDisableScopes" = 0; # auto-enable
-          "devtools.toolbox.host" = "window";
-          "extensions.update.enabled" = false;
-          "extensions.pocket.enabled" = false;
-          "browser.translations.enable" = false;
-          "xpinstall.signatures.required" = false;
+          "general.autoScroll" = true;
+
           "browser.aboutConfig.showWarning" = false;
+          "browser.compactmode.show" = true;
+          "browser.uidensity" = 1;
+          "browser.urlbar.trimURLs" = false;
+          "browser.nova.enabled" = false;
+          "browser.translations.enable" = false;
+
+          "devtools.toolbox.host" = "window";
+          "extensions.autoDisableScopes" = 0; # auto-enable
+          "extensions.pocket.enabled" = false;
+          "extensions.update.enabled" = false;
+          "layout.spellcheckDefault" = 0;
           "media.videocontrols.picture-in-picture.enabled" = true;
+
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+          "xpinstall.signatures.required" = false;
 
           # telemetry
           "browser.newtabpage.activity-stream.feeds.telemetry" = false;

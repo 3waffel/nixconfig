@@ -45,6 +45,12 @@
         "Alacritty.desktop"
       ];
 
+      # exo (used by thunar) resolves the terminal from this file
+      configFile."xfce4/helpers.rc".text = ''
+        [Default]
+        TerminalEmulator=kitty
+      '';
+
       configFile."mimeapps.list".force = true;
       mimeApps = {
         enable = true;
