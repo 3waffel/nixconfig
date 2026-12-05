@@ -21,14 +21,19 @@
             openldap = prev.openldap.overrideAttrs {
               doCheck = !prev.stdenv.hostPlatform.isi686;
             };
+            multiverse = inputs.multiverse.lib.mkMultiverse {
+              system = prev.stdenv.hostPlatform.system;
+              config = prev.config;
+            };
           })
         ];
         config = {
           allowUnfree = true;
-          # insecure dependencies of zotero
-          permittedInsecurePackages = [
-            "firefox-esr-140-bin-unwrapped-140.17.0esr"
-          ];
+          allowInsecurePredicate = pkg:
+            builtins.elem (lib.getName pkg) [
+              # insecure dependencies of zotero
+              "firefox-esr-140-bin-unwrapped"
+            ];
           android_sdk.accept_license = true;
         };
       };
@@ -45,7 +50,7 @@
         inherit pkgs;
         inherit specialArgs;
         modules = [
-          # The list order should be preserved to inject the args
+          # Keep the list order to inject the special args
           inputs.home-manager.nixosModules.home-manager
           {home-manager.extraSpecialArgs = specialArgs;}
           inputs.self.modules.nixos.${name}

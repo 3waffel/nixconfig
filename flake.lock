@@ -182,6 +182,21 @@
         "type": "github"
       }
     },
+    "multiverse": {
+      "locked": {
+        "lastModified": 1796363139,
+        "narHash": "sha256-KeWjz830XYrX5y/p2mGfqN2ntgPzhizi7FDpKh9RFGs=",
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "rev": "93e8c9194b492ad752de92f9f32fc364e051db65",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "type": "github"
+      }
+    },
     "nix4vscode": {
       "inputs": {
         "nixpkgs": [
@@ -406,6 +421,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "mcp-servers-nix": "mcp-servers-nix",
+        "multiverse": "multiverse",
         "nix4vscode": "nix4vscode",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",

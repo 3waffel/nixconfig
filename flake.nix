@@ -24,6 +24,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     # system
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-wsl = {
