@@ -6,6 +6,7 @@
       # fuzzel
       hyprland
       noctalia
+      opencode
       theme
       vscode
       waybar

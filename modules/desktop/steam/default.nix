@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.steam = {pkgs, ...}: let
-    pkgs' = pkgs.multiverse.tip;
+    inherit (pkgs.multiverse) tip;
   in {
     hardware.steam-hardware.enable = true;
 
@@ -9,14 +9,14 @@
     nixpkgs.overlays = [
       (final: prev: {
         # https://github.com/NixOS/nixpkgs/issues/587088
-        extest = pkgs'.extest;
+        extest = tip.extest;
       })
     ];
 
     # https://wiki.nixos.org/wiki/Steam
     programs.steam = {
       enable = true;
-      package = pkgs'.steamWithMillennium;
+      package = tip.steamWithMillennium;
       extraPackages = with pkgs; [hidapi];
       extest.enable = true;
       protontricks.enable = true;

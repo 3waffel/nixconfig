@@ -120,27 +120,5 @@
         };
       };
     };
-
-    imports = [inputs.mcp-servers-nix.homeManagerModules.default];
-
-    programs.mcp.enable = true;
-
-    mcp-servers = {
-      programs = {
-        context7 = {
-          enable = true;
-          env.CONTEXT7_API_KEY = ''''${input:CONTEXT7_API_KEY}'';
-        };
-        nixos.enable = true;
-      };
-      settings.inputs = [
-        {
-          id = "CONTEXT7_API_KEY";
-          type = "promptString";
-          description = "API key for authentication";
-          password = true;
-        }
-      ];
-    };
   };
 }

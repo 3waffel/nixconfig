@@ -13,7 +13,6 @@
       import inputs.nixpkgs {
         inherit system;
         overlays = [
-          inputs.mcp-servers-nix.overlays.default
           inputs.nix4vscode.overlays.forVscode
           inputs.firefox-addons.overlays.default
           (_: prev: {
