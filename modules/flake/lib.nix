@@ -71,5 +71,14 @@
         modules = [inputs.self.modules.homeManager.${name}];
       };
     };
+
+    mirror = {
+      # https://nixos-cn.org/tutorials/installation/Networking.html
+      nix = [
+        "https://mirrors.cernet.edu.cn/nix-channels/store"
+        "https://mirror.sjtu.edu.cn/nix-channels/store"
+      ];
+      pypi = "https://pypi.tuna.tsinghua.edu.cn/simple";
+    };
   };
 }

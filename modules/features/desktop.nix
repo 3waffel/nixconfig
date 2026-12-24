@@ -1,71 +1,53 @@
 {inputs, ...}: {
-  flake.modules.homeManager.desktop = {pkgs, ...}: {
+  flake.modules.homeManager.desktop = {pkgs, ...}: let
+    inherit (pkgs.multiverse) tip;
+  in {
     imports = with inputs.self.modules.homeManager; [
       browser
       # dunst
       # fuzzel
       hyprland
       noctalia
-      opencode
       theme
       vscode
       waybar
       xdg
     ];
 
-    home.packages = with pkgs; [
-      brightnessctl
-      cliphist # clipboard
-      # grimblast
-      networkmanagerapplet
-      networkmanager-openvpn
-      pavucontrol # volume control
-      playerctl
-      # swww # animated wallpaper
-      # wlsunset
-      # wl-clipboard
-      xdg-terminal-exec
+    home.packages =
+      (with pkgs; [
+        brightnessctl
+        cliphist # clipboard
+        networkmanagerapplet
+        networkmanager-openvpn
+        pavucontrol # volume control
+        playerctl
 
-      imv # image viewer
-      mpv # video viewer
-      sioyek # pdf viewer
+        imv # image viewer
+        mpv # video viewer
+        sioyek # pdf viewer
 
-      alacritty
-      krita
-      libreoffice
-      obsidian
-      readest
-      telegram-desktop
-      thunderbird
-      vesktop
-      zotero
+        deluge-gtk
+        rclone
+        rclone-browser
+        proton-vpn
+        wireshark
 
-      deluge-gtk
-      rclone
-      rclone-browser
-      proton-vpn
-      wireshark
+        protonplus
+      ])
+      ++ (with tip; [
+        krita
+        libreoffice
+        obsidian
+        readest
+        telegram-desktop
+        thunderbird
+        vesktop
+        zotero
+      ]);
 
-      bottles
-      protonplus
-    ];
-
-    programs.lutris = {
+    programs.alacritty = {
       enable = true;
-      steamPackage = pkgs.steam;
-      extraPackages = with pkgs; [
-        winetricks
-        gamemode
-        umu-launcher
-      ];
-      defaultWinePackage = pkgs.dwproton-bin;
-      protonPackages = with pkgs; [
-        dwproton-bin
-      ];
-      winePackages = with pkgs; [
-        wineWow64Packages.staging
-        wineWow64Packages.waylandFull
-      ];
     };
 
     programs.kitty = {
@@ -77,7 +59,20 @@
       };
     };
 
+    programs.lutris = {
+      enable = true;
+      steamPackage = tip.steamWithMillennium;
+      extraPackages = with pkgs; [
+        winetricks
+        gamemode
+        umu-launcher
+      ];
+      defaultWinePackage = tip.dwproton-bin;
+      protonPackages = [tip.dwproton-bin];
+    };
+
     home.sessionVariables = {
+      # https://wiki.archlinux.org/title/Locale#Variables
       LANG = "zh_CN.UTF-8";
       LANGUAGE = "zh_CN:de_DE:en_US:en:C";
     };

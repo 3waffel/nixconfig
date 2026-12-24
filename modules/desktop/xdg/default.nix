@@ -38,12 +38,16 @@
           PROJECTS = "${homeDirectory}/Projects";
         };
       };
-
       # default terminal emulator
-      configFile."xdg-terminals.list".text = lib.concatLines [
-        "kitty.desktop"
-        "Alacritty.desktop"
-      ];
+      terminal-exec = {
+        enable = true;
+        settings = {
+          default = [
+            "kitty.desktop"
+            "Alacritty.desktop"
+          ];
+        };
+      };
 
       # exo (used by thunar) resolves the terminal from this file
       configFile."xfce4/helpers.rc".text = ''
@@ -90,8 +94,7 @@
           // genDefaultApp "mpv.desktop" mimeTypes.media
           // {
             "inode/directory" = [
-              "yazi.desktop"
-              # "org.kde.dolphin.desktop"
+              "thunar.desktop"
             ];
             "x-scheme-handler/tg" = [
               "org.telegram.desktop.desktop"

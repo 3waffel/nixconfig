@@ -1,9 +1,13 @@
-{
+{inputs, ...}: {
   flake.modules.homeManager.dev = {
     pkgs,
     lib,
     ...
   }: {
+    imports = with inputs.self.modules.homeManager; [
+      opencode
+    ];
+
     home.packages = with pkgs; [
       binutils
       biome
@@ -23,6 +27,7 @@
       poetry
       rustup
       stack
+      tailcat
       trunk
       typst
       wasm-pack
@@ -80,6 +85,18 @@
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;
+    };
+
+    programs.uv = {
+      enable = true;
+      settings = {
+        index = [
+          {
+            url = inputs.self.lib.mirror.pypi;
+            default = true;
+          }
+        ];
+      };
     };
   };
 }

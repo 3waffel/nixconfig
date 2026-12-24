@@ -21,6 +21,7 @@
         auto-optimise-store = true;
         warn-dirty = false;
         trusted-users = ["root" "@wheel"];
+        substituters = lib.mkBefore inputs.self.lib.mirror.nix;
         extra-experimental-features = [
           "flakes"
           "nix-command"
@@ -39,13 +40,5 @@
         ];
       };
     };
-  };
-
-  flake.modules.nixos.mirror = {lib, ...}: {
-    # https://nixos-cn.org/tutorials/installation/Networking.html
-    nix.settings.substituters = lib.mkForce [
-      "https://mirrors.cernet.edu.cn/nix-channels/store"
-      "https://mirror.sjtu.edu.cn/nix-channels/store"
-    ];
   };
 }

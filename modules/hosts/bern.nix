@@ -26,7 +26,6 @@ in {
         tailscale
         wafu
         mihomo
-        mirror
       ]);
 
     console.earlySetup = true;
@@ -65,11 +64,11 @@ in {
     };
 
     fileSystems."/" = {
-      device = "/dev/disk/by-uuid/165f2533-eb99-4c39-b9cf-5c4830327290";
+      device = "/dev/disk/by-label/NIXOS";
       fsType = "ext4";
     };
     fileSystems."/boot" = {
-      device = "/dev/disk/by-uuid/C0BE-E17D";
+      device = "/dev/disk/by-label/ESP";
       fsType = "vfat";
       options = ["fmask=0077" "dmask=0077"];
     };
